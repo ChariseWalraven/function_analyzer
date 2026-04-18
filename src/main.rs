@@ -6,6 +6,19 @@ use function::Function;
 
 // accept user input and orchestrate other libs
 
+fn get_x() -> f64 {
+    println!("Enter x");
+        let mut x = String::new();
+
+        io::stdin()
+            .read_line(&mut x)
+            .expect("Failed to read x!");
+
+        let x: f64 = x.trim().parse().expect("You must enter a number!");
+    
+    return x;
+}
+
 fn main() {
     println!("Enter a function");
     
@@ -43,14 +56,7 @@ fn main() {
     assert!(optns.contains(&optn_processed), "You must choose one of the options above");
 
     if optn_processed == 1 {
-        println!("Enter x");
-        let mut x = String::new();
-
-        io::stdin()
-            .read_line(&mut x)
-            .expect("Failed to read x!");
-
-        let x: f64 = x.trim().parse().expect("You must enter a number!");
+        let x = get_x();
 
         result = func.eval(x);
     }
