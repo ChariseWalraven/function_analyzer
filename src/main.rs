@@ -1,4 +1,5 @@
 use std::io;
+extern crate meval;
 
 // accept user input and orchestrate other libs
 
