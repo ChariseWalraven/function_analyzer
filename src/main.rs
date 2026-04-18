@@ -59,6 +59,9 @@ fn main() {
         let x = get_x();
 
         result = func.eval(x);
+    } else if optn_processed == 2 {
+        let x = get_x();
+        result = func.derivative(x);
     }
 
 
@@ -67,5 +70,5 @@ fn main() {
 
     println!("Your function: '{function}', your choice: '{optn}'");
     // println!("Parsed function result from 0 to 10, 0 <= x <= 1: {:?}", vs);
-    println!("Result: {result}")
+    println!("Result: {result:.4}")
 }
