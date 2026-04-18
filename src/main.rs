@@ -1,7 +1,8 @@
-use std::io;
+mod function;
 
-use crate::parser::parse_function;
-mod parser;
+use std::io;
+use function::Function;
+
 
 // accept user input and orchestrate other libs
 
@@ -31,8 +32,7 @@ fn main() {
 
     function = function.trim().to_string();
 
-    let function_parsed: meval::Expr = parse_function(function.clone());
-    let func = function_parsed.bind("x").unwrap();
+    let func = Function::new(&function);
 
 
     optn = optn.trim().to_string();
@@ -52,7 +52,7 @@ fn main() {
 
         let x: f64 = x.trim().parse().expect("You must enter a number!");
 
-        result = func(x);
+        result = func.eval(x);
     }
 
 
