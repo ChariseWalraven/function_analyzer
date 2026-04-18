@@ -37,7 +37,7 @@ fn main() {
     println!("[2] Derivative at point");
     println!("[3] Find extrema");
     println!("[4] Integral");
-    println!("[5] Folve f(x)=0");
+    println!("[5] Solve f(x)=0");
 
     io::stdin()
         .read_line(&mut optn)
