@@ -16,4 +16,9 @@ impl Function {
         let f = self.expr.clone().bind("x").unwrap();
         f(x)
     }
+
+    pub fn derivative(&self, x: f64) -> f64 {
+        let h = 1e-6;
+        (self.eval(x + h)-self.eval(x))/h
+    }
 }
