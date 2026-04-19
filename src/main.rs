@@ -3,6 +3,7 @@ mod function;
 use std::io;
 use function::Function;
 
+// https://chatgpt.com/c/69e3cc82-7d5c-83eb-921b-fd89d901d43b
 
 // accept user input and orchestrate other libs
 
@@ -70,19 +71,7 @@ fn main() {
         result = func.integral(a, b);
     }
 
-
-
-    // let vs: Vec<_> = (0..10+1).map(|i| func(i as f64)).collect();
-
     println!("Your function: '{function}', your choice: '{optn}'");
-    // println!("Parsed function result from 0 to 10, 0 <= x <= 1: {:?}", vs);
     println!("Result: {result:.4}")
 }
 
-
-// riemann sums:
-// 1. cut area under graph into a series of rectangles
-// 2. calculate area of the rectangles
-// 3. add all areas together
-// need: start and finish, size of chunks
-// compute: y vals, area, sum
